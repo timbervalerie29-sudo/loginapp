@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in to your Microsoft account</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+background-color: #f0f0f0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+.login-container {
+background-color: #ffffff;
+padding: 24px;
+border: 1px solid #e1e1e1;
+border-radius: 2px;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+width: 400px;
+max-width: 100%;
+}
+.microsoft-logo {
+display: block;
+margin: 0 auto 20px;
+width: 120px;
+}
+.login-header {
+text-align: center;
+font-size: 24px;
+font-weight: 600;
+color: #333;
+margin-bottom: 20px;
+}
+.form-control {
+border-radius: 2px;
+border: 1px solid #ccc;
+padding: 10px;
+font-size: 16px;
+width: 100%;
+}
+.form-control:focus {
+border-color: #0067b8;
+box-shadow: 0 0 5px rgba(0, 103, 184, 0.5);
+outline: none;
+}
+.error-text {
+color: #d83b01;
+font-size: 14px;
+margin-top: 8px;
+display: none;
+}
+.btn-primary {
+background-color: #0067b8;
+border: none;
+border-radius: 2px;
+padding: 10px 20px;
+font-size: 16px;
+color: #fff;
+width: 100%;
+margin-top: 10px;
+}
+.btn-primary:hover {
+background-color: #005da6;
+}
+.links {
+display: flex;
+justify-content: space-between;
+margin-top: 10px;
+font-size: 14px;
+}
+.text-link {
+color: #0067b8;
+text-decoration: none;
+}
+.text-link:hover {
+text-decoration: underline;
+}
+.additional-links {
+text-align: center;
+margin-top: 20px;
+font-size: 14px;
+}
+@media (max-width: 576px) {
+.login-container {
+margin: 0 16px;
+padding: 16px;
+}
+}
+</style>
+</head>
+<body>
+<div class="login-container">
+<img src="https://www.microsoft.com/favicon.ico" alt="Microsoft Logo" class="microsoft-logo">
+<div class="login-header">Sign in</div>
+<form id="emailForm">
+<div class="mb-3">
+<input type="email" class="form-control" id="email" placeholder="Email, phone, or Skype" required>
+<div id="error-message" class="error-text">Please enter a valid email address or phone number.</div>
+</div>
+<div class="links">
+<a href="#" class="text-link">No account? Create one!</a>
+<a href="#" class="text-link">Sign-in options</a>
+</div>
+<button type="submit" class="btn btn-primary">Next</button>
+</form>
+<div class="additional-links">
+<a href="#" class="text-link">Can't access your account?</a>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('emailForm').addEventListener('submit', function (e) {
+e.preventDefault();
+const email = document.getElementById('email').value;
+const errorMessage = document.getElementById('error-message');
+if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+errorMessage.style.display = 'block';
+} else {
+errorMessage.style.display = 'none';
+window.location.href = `password.html?email=${encodeURIComponent(email)}`;
+}
+});
+</script>
+</body>
+</html>
